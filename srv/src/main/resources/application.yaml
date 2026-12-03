@@ -15,13 +15,17 @@ cds:
 management:
   endpoint:
     health:
+      probes:
+        enabled: true
       show-components: always
-      probes.enabled: true
   endpoints:
     web:
       exposure:
         include: health
   health:
-    defaults.enabled: false
-    ping.enabled: true
-    db.enabled: true
+    db:
+      enabled: true
+    defaults:
+      enabled: false
+    ping:
+      enabled: true
